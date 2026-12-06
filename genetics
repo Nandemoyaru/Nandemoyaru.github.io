@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q12 遺伝学的検査｜どうする！？健診異常</title>
+  <!-- Tailwind CSS の読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 日本語書籍・商業誌らしい視認性の高いフォント読み込み -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            medNavy: '#174578',
+            medNavyDark: '#103258',
+            medBlueLight: '#e8f0f8',
+            medBlueSoft: '#f2f6fb',
+            medSlateBox: '#dfe4ea',
+            medNoteBg: '#e4e8ed',
+            medCharcoal: '#4b5563',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 書籍印刷時のページ分割・背景色出力の最適化 */
+    @media print {
+      @page {
+        size: B5 portrait;
+        margin: 6mm;
+      }
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+    /* 上付き文献番号の美しい整形 */
+    sup.ref {
+      font-size: 0.68em;
+      line-height: 0;
+      vertical-align: super;
+      color: #174578;
+      font-weight: 600;
+      margin-left: 1px;
+    }
+  </style>
+</head>
+<body class="bg-slate-200 text-slate-900 font-sans antialiased selection:bg-medBlueLight selection:text-medNavy">
+
+  <!-- 操作用トップバー（印刷時は非表示） -->
+  <div class="sticky top-0 z-50 bg-slate-900/95 text-white backdrop-blur-sm border-b border-slate-700 px-4 py-2.5 print:hidden">
+    <div class="max-w-[920px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-medNavy text-white border border-blue-400/40">
+          紙面プレビュー（全2頁）
+        </span>
+        <span class="text-xs sm:text-sm text-slate-200 font-medium">
+          ジェネラリストBOOKS｜Q12．遺伝学的検査
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleFontBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 transition cursor-pointer">
+          本文書体：明朝／ゴシック切替
+        </button>
+        <button id="printBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          印刷 / PDF保存
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- メインコンテナ：紙面シート（全2ページ構成） -->
+  <main id="magazineRoot" class="max-w-[920px] mx-auto px-2 sm:px-6 py-6 sm:py-8 space-y-8 print:p-0 print:space-y-0 print:max-w-none">
+
+    <!-- =========================================================
+         PAGE 1：導入・Q12・NG対応・なぜNGか・表1
+         ========================================================= -->
+    <article class="bg-white shadow-xl rounded-md overflow-hidden border border-slate-300/80 px-5 sm:px-8 py-5 sm:py-6 print:shadow-none print:border-none print:rounded-none print:px-3 print:py-2 print:break-after-page">
+
+      <!-- ランニングヘッド（見本原稿上部の柱） -->
+      <div class="flex items-center justify-between text-[10.5px] text-slate-500 border-b border-slate-200 pb-1 mb-2.5">
+        <span class="tracking-wide font-medium">どうする！？健診異常｜これってホントに異常なの？ どう説明する？</span>
+        <span class="hidden sm:inline font-medium text-medNavy/80">ジェネラリストBOOKS</span>
+      </div>
+
+      <!-- コーナーヘッダー帯（見本原稿の紺色リボン＋カテゴリピル＋右薄青の著者欄） -->
+      <header class="relative flex flex-col sm:flex-row items-stretch rounded-md overflow-hidden mb-4 shadow-sm">
+        <!-- 左〜中央：紺色メイン帯 -->
+        <div class="relative flex-1 bg-medNavy text-white px-4 py-2 flex items-center gap-3.5">
+          <div class="shrink-0 text-sm sm:text-[15px] font-bold tracking-widest border-r border-white/30 pr-3.5 leading-tight">
+            各論
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-[13px] sm:text-[14.5px] font-bold tracking-wide leading-snug">
+              「健診で〇〇と言われたのですが…」にどう対応するか？
+            </h1>
+            <div class="mt-0.5 flex items-center gap-2">
+              <span class="inline-block bg-white text-medNavy text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm tracking-wider">
+                遺伝学的検査
+              </span>
+            </div>
+          </div>
+        </div>
+        <!-- 右端：薄青エリア（著者名：見本原稿と同じ縦区切り配置） -->
+        <div class="bg-medBlueLight sm:w-52 px-4 py-2 flex items-center justify-center border-t sm:border-t-0 sm:border-l-2 border-white text-slate-900">
+          <div class="flex items-center gap-2.5 text-[13px] sm:text-[14px] font-bold tracking-wider whitespace-nowrap">
+            <span>津村佳生</span>
+            <span class="inline-block w-[1px] h-4 bg-medNavy/50" aria-hidden="true"></span>
+            <span>宮上泰樹</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Q12 アイコン＋吹き出し＋右側の患者設定・検査所見ボックス（見本原稿レイアウト） -->
+      <section class="grid grid-cols-1 md:grid-cols-[74px_1fr_215px] gap-3 items-start mb-4">
+        <!-- 左：Q12 紺色丸アイコン＋人型シルエット -->
+        <div class="flex md:flex-col items-center gap-2.5 md:gap-0 pt-0.5">
+          <div class="relative w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full bg-medNavy text-white flex flex-col items-center justify-start pt-2 shadow-md overflow-hidden shrink-0">
+            <span class="font-sans font-bold text-[17px] leading-none tracking-tight z-10">Q12</span>
+            <!-- 患者シルエットSVG -->
+            <svg class="w-9 h-9 text-white/95 absolute -bottom-1.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.6" />
+              <path d="M5 20.5c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2V22H5v-1.5z" />
+            </svg>
+          </div>
+          <span class="md:hidden text-xs font-bold text-medNavy">患者さんからの相談</span>
+        </div>
+
+        <!-- 中央：紺色太枠の吹き出し -->
+        <div class="relative bg-medBlueSoft border-[2.5px] border-medNavy rounded-2xl px-3.5 py-2.5 shadow-sm">
+          <!-- 左向き吹き出し三角（デスクトップ表示） -->
+          <div class="hidden md:block absolute top-5 -left-3 w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-r-[11px] border-r-medNavy"></div>
+          <div class="hidden md:block absolute top-[22px] -left-[9px] w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-r-[9px] border-r-medBlueSoft"></div>
+          <p class="text-[12px] sm:text-[12.5px] font-bold text-slate-900 leading-[1.6] tracking-normal">
+            人間ドックのオプションで話題の遺伝子検査を受けたところ、「乳がんの発症リスクが平均の2.1倍」「2型糖尿病のリスクが1.9倍」「胃がんも高リスク」という結果が出ました。これだけ高リスクなのだから、今日ここで胃カメラも頭部MRIも腫瘍マーカーも一通り調べて、すぐに遺伝子外来へ紹介状を書いてください！なお、大腸がんは「低リスク」と出たので、会社の大腸がん検診は受けなくてよいですよね？
+          </p>
+        </div>
+
+        <!-- 右：患者設定・検査所見（見本原稿の細青罫線ボックス） -->
+        <aside class="border-t-2 border-b-2 border-medNavy/60 py-1.5 px-1 text-[10px] leading-[1.45] text-slate-800 bg-white">
+          <div class="font-bold text-medNavy border-b border-medNavy/30 pb-0.5 mb-1">
+            46歳・女性
+          </div>
+          <p class="mb-1.5 text-slate-700">
+            無症状、既往歴特記なし。特定健診の血圧、HbA1c、脂質はすべて基準範囲内。40歳以降の乳がん検診・大腸がん検診はここ数年未受診。
+          </p>
+          <div class="font-bold text-medNavy border-b border-medNavy/25 pb-0.5 mb-0.5">検査所見</div>
+          <p class="text-slate-700">
+            Direct-to-Consumer（DTC）遺伝子検査（健診オプションとして実施されたsingle nucleotide polymorphism［SNP］解析）にて、乳がん相対リスク2.1倍、2型糖尿病相対リスク1.9倍、胃がん高リスク、大腸がん低リスクと判定。
+          </p>
+        </aside>
+      </section>
+
+      <!-- 2段組み本文エリア（Page 1） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mb-4">
+        <!-- 左段：NG対応・なぜNGか（導入・A・B.1） -->
+        <div class="space-y-2.5">
+          <!-- NG対応ボックス（見本原稿のグレー背景＋大きな白い「×」透かし） -->
+          <section class="relative bg-medSlateBox rounded-xl pt-5 pb-3 px-3.5 mt-1 overflow-hidden">
+            <!-- 背景の大きな白いバツ印透かし -->
+            <svg class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-28 h-28 text-white/65" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M18 18L82 82M82 18L18 82" stroke="currentColor" stroke-width="16" stroke-linecap="butt"/>
+            </svg>
+            <!-- 左上タブバッジ（見本に合わせて「NG対応」） -->
+            <div class="absolute top-0 left-3 bg-medCharcoal text-white text-[10.5px] font-bold px-2.5 py-0.5 rounded-b-md shadow-sm tracking-wider">
+              NG対応
+            </div>
+            <ul class="relative z-10 space-y-1.5 text-[11px] font-bold text-slate-900 leading-[1.5] pt-0.5">
+              <li class="flex items-start gap-1.5">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-slate-800 text-white text-[9px] font-bold shrink-0 mt-0.5">1</span>
+                <span>「がんや糖尿病のリスクが2倍近いなら大変ですね！念のため胃カメラや頭部MRI、腫瘍マーカーを一通り調べて、すぐに『遺伝子外来』へ紹介状を書きましょう！」</span>
+              </li>
+              <li class="flex items-start gap-1.5">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-slate-800 text-white text-[9px] font-bold shrink-0 mt-0.5">2</span>
+                <span>「市販やオプションの遺伝子検査は医学的根拠が乏しいので、結果を見ずに忘れて大丈夫です。一般健診が正常なら特に確認することはありませんよ！」</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- なぜNGか？ -->
+          <section class="space-y-1.5 body-text font-serif text-[11px] leading-[1.68] text-slate-800 text-justify">
+            <h2 class="font-sans text-[13px] font-extrabold text-medNavy flex items-center gap-1 pt-0.5">
+              <span class="text-medNavy text-sm leading-none">◉</span>
+              <span>なぜNGか？</span>
+            </h2>
+            <p class="indent-2.5">
+              本症例では、無症状かつ一般健診データも正常な中年女性が、DTC遺伝子検査の結果に強い不安を抱えて過剰な精密検査や専門医紹介を要求する一方、「低リスク」と出た項目については標準検診を省略しようとしている。結論として、現在の日本の一般健診や人間ドックにおいて網羅的な遺伝子検査を実施することは標準医療として推奨されていない。一般病院の総合診療医としては、検査を闇雲に追加したり他科へ安易に紹介したりするのではなく、医療用検査との違いを切り分けたうえで、「詳細な家族歴」と「通常の生活習慣病・がん検診リスク」へ立ち返って交通整理することが求められる。
+            </p>
+
+            <h3 class="font-sans text-[11.5px] font-bold text-medNavyDark pt-1 flex items-center gap-1.5">
+              <span class="inline-block w-1 h-3.5 bg-medNavy rounded-full"></span>
+              A．USPSTFでの記載
+            </h3>
+            <p class="indent-2.5">
+              United States Preventive Services Task Force（USPSTF）において、無症状の一般集団に対する網羅的な多因子疾患の遺伝子検査（いわゆるDTC遺伝子検査や体質検査）を健診項目として推奨する記載は存在しない。一方、遺伝性腫瘍の代表であるBRCA関連がんについては明確な推奨ステートメントが公表されている<sup class="ref">1)</sup>。USPSTFは、乳がん・卵巣がん・卵管がん・腹膜がんの既往や関連する濃厚な家族歴、高リスク祖先を持たない一般女性に対して、ルーチンなリスク評価・遺伝カウンセリング・BRCA1/2検査を行わないことを推奨している（推奨グレードD）<sup class="ref">1)</sup>。他方、該当する既往や家族歴を有する成人女性に対しては、妥当性の検証された家族歴リスク評価ツールを用い、陽性であれば遺伝カウンセリングおよび必要に応じた検査を実施することを推奨している（推奨グレードB）<sup class="ref">1)</sup>。
+            </p>
+
+            <h3 class="font-sans text-[11.5px] font-bold text-medNavyDark pt-1 flex items-center gap-1.5">
+              <span class="inline-block w-1 h-3.5 bg-medNavy rounded-full"></span>
+              B．その他のガイドラインおよびエビデンス
+            </h3>
+            <h4 class="font-sans text-[11px] font-bold text-slate-900 bg-medBlueSoft px-2 py-0.5 rounded border-l-2 border-medNavy">
+              1．医療用・遺伝学的検査とDTC遺伝子検査の明確な線引き
+            </h4>
+            <p class="indent-2.5">
+              外来で最初に整理すべきは、世の中に流通している検査の「質と目的の違い」である（<strong class="font-sans text-medNavy">表1</strong>）。日本医学会の『医療における遺伝学的検査・診断に関するガイドライン（2022年3月改定）』<sup class="ref">2)</sup>が対象とする医療用の遺伝学的検査は、主にBRCA1/2やLynch症候群などの単一遺伝子疾患を標的シークエンス等の高精度な手法で解析し、遺伝カウンセリングを伴って確定診断やサーベイランスに直結させる。一方、民間のDTC検査や多くの健診オプションは、2型糖尿病や一般のがんといった多因子疾患を対象にSNPのごく一部をタイピングし、因果ではなく統計的な相関を示しているにすぎない<sup class="ref">2)</sup>。多因子疾患では環境要因の寄与が大きく表現型の予測力は乏しい<sup class="ref">2)</sup>。実際、DNAに基づく疾患リスクの伝達だけでは、禁煙・食事・運動などの行動変容にほとんど影響を与えないことがシステマティックレビュー・メタアナリシスで示されている<sup class="ref">3)</sup>。さらに、DTC検査の生データ解析やSNPチップで極めて稀な病的バリアントが示唆された場合、臨床検査室での確認により約4割〜8割超が偽陽性であったとの報告もある<sup class="ref">4, 5)</sup>。
+            </p>
+          </section>
+        </div>
+
+        <!-- 右段：B.2・B.3（臨床推論とトリアージの実際・聴取すべき4点） -->
+        <div class="space-y-2 body-text font-serif text-[11px] leading-[1.68] text-slate-800 text-justify">
+          <h4 class="font-sans text-[11px] font-bold text-slate-900 bg-medBlueSoft px-2 py-0.5 rounded border-l-2 border-medNavy">
+            2．推奨年齢と費用対効果の検討
+          </h4>
+          <p class="indent-2.5">
+            日本人間ドック・予防医療学会や日本総合健診医学会、日本プライマリ・ケア連合学会予防医療チームが重視する「根拠に基づく予防医療」の観点からみても、一般健診として網羅的遺伝子検査を実施すべき推奨年齢は定まっていない。特に無症状の未成年者に対して成人期発症疾患の検査を行うことは、小児期に確立した予防・治療法がある場合を除き、本人が自律的に判断できる成人期まで原則延期すべきとされている<sup class="ref">2)</sup>。費用対効果についても、高リスク家系に限定したBRCA1/2検査や発端者血縁者へのカスケード検査では一定の費用対効果が報告されているものの、一般集団への無差別なDTC・網羅的遺伝子検査は偽陽性の連鎖や不要な画像検査による医療費増大を招き、費用対効果に乏しい。
+          </p>
+
+          <h4 class="font-sans text-[11px] font-bold text-slate-900 bg-medBlueSoft px-2 py-0.5 rounded border-l-2 border-medNavy mt-2">
+            3．臨床推論とトリアージの実際
+          </h4>
+          <p class="indent-2.5">
+            外来では、まずレポート原本を確認したうえで、以下の3軸でトリアージを行う（<strong class="font-sans text-medNavy">表2</strong>）。
+          </p>
+
+          <div class="space-y-1.5">
+            <div>
+              <h5 class="font-sans text-[11px] font-bold text-medNavy">
+                a．過剰反応の抑制（絶対リスクと環境要因）
+              </h5>
+              <p class="indent-2.5">
+                DTC検査が示す「発症リスク2.1倍」といった相対リスクは、元の絶対リスクが低ければ（例：1％が2.1％になる程度）、臨床的意義は極めて小さい。多因子疾患では遺伝要因よりも生活習慣や年齢・環境要因の寄与度が圧倒的に大きい。大規模コホート研究でも、冠動脈疾患や認知症の遺伝的リスクが高い集団であっても、良好な生活習慣を維持することで発症リスクを約3〜5割低減できることが証明されている<sup class="ref">6, 7)</sup>。
+              </p>
+            </div>
+
+            <div>
+              <h5 class="font-sans text-[11px] font-bold text-medNavy">
+                b．本物の遺伝性疾患を見逃さない問診（レッドフラッグ）
+              </h5>
+              <p class="indent-2.5">
+                結果を頭ごなしに否定して問診を省く対応（NG対応❷）が危険なのは、紙面の記載（たとえ「低リスク」であっても）よりはるかに重要な「濃厚な家族歴」を見落とすためである。第1度・第2度近親者における若年発症がん、多発・両側性がん、同一家系内での集積（乳がん・卵巣がん、大腸がん・子宮体がん等）、早発性冠動脈疾患や若年突然死の家族歴は、単一遺伝子疾患を疑うレッドフラッグとなる<sup class="ref">1, 2)</sup>。
+              </p>
+            </div>
+
+            <div>
+              <h5 class="font-sans text-[11px] font-bold text-medNavy">
+                c．二次健診（精密検査）の適応判断
+              </h5>
+              <p class="indent-2.5">
+                「胃がん高リスクだから胃カメラを」「脳梗塞リスクが心配だから頭部magnetic resonance imaging（MRI）を」といった要求に対し、DTC結果のみを根拠に検査を追加する対応（NG対応❶）は避けるべきである。無症状者への頭部MRIや全身positron emission tomography-computed tomography（PET-CT）、網羅的腫瘍マーカー測定は、偽陽性や偶発腫の発見に伴う不要な侵襲的精査、被ばく、医療費増大といった不利益が利益を上回りやすい。自覚症状（体重減少、血便、乳房腫瘤等）の有無や既存の危険因子、対策型がん検診の受診歴を踏まえ、医学的に利益が上回る検査のみを選択する。
+              </p>
+            </div>
+          </div>
+
+          <!-- 外来で聴取する4点ボックス -->
+          <div class="font-sans bg-medBlueSoft/90 border border-medNavy/20 rounded-lg p-2.5 mt-2">
+            <p class="text-[11px] font-bold text-medNavy mb-1.5">
+              具体的には、外来で以下の4点を必ず聴取する。
+            </p>
+            <ol class="space-y-1 text-[10.5px] leading-[1.5] text-slate-800">
+              <li class="flex items-start gap-1.5">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-medNavy text-white text-[9px] font-bold shrink-0 mt-0.5">1</span>
+                <span>検査の種別と記載内容（多因子疾患のSNP「〇〇倍」か、単一遺伝子疾患の「病的バリアント」か）</span>
+              </li>
+              <li class="flex items-start gap-1.5">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-medNavy text-white text-[9px] font-bold shrink-0 mt-0.5">2</span>
+                <span>詳細な家族歴（若年発症がん、多発・両側性がん、家系内集積、早発性冠動脈疾患・突然死の有無）</span>
+              </li>
+              <li class="flex items-start gap-1.5">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-medNavy text-white text-[9px] font-bold shrink-0 mt-0.5">3</span>
+                <span>警戒すべき自覚症状の有無（体重減少、嚥下困難、血便、乳房のしこり、不正出血等）</span>
+              </li>
+              <li class="flex items-start gap-1.5">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-medNavy text-white text-[9px] font-bold shrink-0 mt-0.5">4</span>
+                <span>既存の生活習慣・健診データ（HbA1c、血圧、脂質、喫煙、飲酒）と、国の指針に基づく対策型がん検診の受診状況</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【表1】医療用・遺伝学的検査とDTC遺伝子検査の違い -->
+      <section class="mt-2">
+        <div class="flex items-baseline gap-1.5 mb-1">
+          <span class="text-[11.5px] font-extrabold text-medNavy">表1</span>
+          <span class="text-medNavy/40 font-light">|</span>
+          <h4 class="text-[11.5px] font-bold text-slate-900">医療用・遺伝学的検査とDTC遺伝子検査の違い</h4>
+        </div>
+        <div class="overflow-x-auto rounded-md border border-medNavy/30">
+          <table class="w-full text-left border-collapse text-[10.5px] leading-[1.45]">
+            <thead>
+              <tr class="bg-medNavy text-white">
+                <th class="py-1.5 px-2.5 font-bold w-[17%] border-r border-white/20">比較項目</th>
+                <th class="py-1.5 px-2.5 font-bold w-[41.5%] border-r border-white/20">医療用・遺伝学的検査（保険診療・専門外来）</th>
+                <th class="py-1.5 px-2.5 font-bold w-[41.5%]">DTC遺伝子検査（民間サービス・健診オプション等）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-medNavy/15">
+              <tr class="bg-white">
+                <th class="py-1.5 px-2.5 font-bold text-medNavy bg-medBlueLight/70 border-r border-medNavy/15 align-top">主な対象</th>
+                <td class="py-1.5 px-2.5 border-r border-medNavy/15 align-top">単一遺伝子疾患（BRCA1/2、Lynch症候群、家族性高コレステロール血症等）</td>
+                <td class="py-1.5 px-2.5 align-top">多因子疾患の体質傾向（2型糖尿病、高血圧、肥満、一般のがんリスク等）</td>
+              </tr>
+              <tr class="bg-medBlueSoft/50">
+                <th class="py-1.5 px-2.5 font-bold text-medNavy bg-medBlueLight/70 border-r border-medNavy/15 align-top">解析手法</th>
+                <td class="py-1.5 px-2.5 border-r border-medNavy/15 align-top">全エクソン解析や標的シークエンスなど精度保証された高精度な手法</td>
+                <td class="py-1.5 px-2.5 align-top">主にSNPタイピング（ごく一部の塩基配列のみ。希少バリアントでは偽陽性率が高い<sup class="ref">4, 5)</sup>）</td>
+              </tr>
+              <tr class="bg-white">
+                <th class="py-1.5 px-2.5 font-bold text-medNavy bg-medBlueLight/70 border-r border-medNavy/15 align-top">臨床的妥当性</th>
+                <td class="py-1.5 px-2.5 border-r border-medNavy/15 align-top">高い（確定診断やサーベイランス・予防的介入の根拠となる）</td>
+                <td class="py-1.5 px-2.5 align-top">低い〜限定的（環境要因・生活習慣の寄与が大きく、個人の発症予測能は乏しい<sup class="ref">2, 3)</sup>）</td>
+              </tr>
+              <tr class="bg-medBlueSoft/50">
+                <th class="py-1.5 px-2.5 font-bold text-medNavy bg-medBlueLight/70 border-r border-medNavy/15 align-top">結果の扱い</th>
+                <td class="py-1.5 px-2.5 border-r border-medNavy/15 align-top">専門的な遺伝カウンセリングを伴い、医学的介入に直結する</td>
+                <td class="py-1.5 px-2.5 align-top">ヘルスケア・生活習慣を見直すきっかけ（医学的診断ではない）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- フッター（見本原稿下部のノンブル） -->
+      <footer class="mt-4 pt-1.5 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500">
+        <div class="flex items-center gap-2.5">
+          <span class="font-bold text-slate-800 text-[11px]">1</span>
+          <span>ジェネラリストBOOKS｜どうする！？健診異常</span>
+        </div>
+        <span>各論：遺伝学的検査</span>
+      </footer>
+    </article>
+
+
+    <!-- =========================================================
+         PAGE 2：OK対応・GM note・参考サイト・表2・文献
+         ========================================================= -->
+    <article class="bg-white shadow-xl rounded-md overflow-hidden border border-slate-300/80 px-5 sm:px-8 py-5 sm:py-6 print:shadow-none print:border-none print:rounded-none print:px-3 print:py-2">
+
+      <!-- ランニングヘッド -->
+      <div class="flex items-center justify-between text-[10.5px] text-slate-500 border-b border-slate-200 pb-1 mb-4">
+        <span class="font-medium text-medNavy">Q12．遺伝学的検査</span>
+        <span class="tracking-wide">どうする！？健診異常｜これってホントに異常なの？ どう説明する？</span>
+      </div>
+
+      <!-- 2段組みエリア（左：患者さんへの適切な説明 A〜C ／ 右：説明 D・GM note・参考サイト） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mb-4">
+
+        <!-- 左段：患者さんへの適切な説明（OK対応）A〜C -->
+        <div class="space-y-2 body-text font-serif text-[11px] leading-[1.68] text-slate-800 text-justify">
+          <h2 class="font-sans text-[13px] font-extrabold text-medNavy flex items-center gap-1 border-b border-medNavy/20 pb-0.5">
+            <span class="text-medNavy text-sm leading-none">◉</span>
+            <span>患者さんへの適切な説明（OK対応）</span>
+          </h2>
+          <p class="indent-2.5">
+            DTC検査の結果は、患者に「過度の恐怖」を与える一方で、低リスクと出た項目では「検診を受けなくても大丈夫」という「安心バイアス」を生みやすい。専門用語をかみ砕きつつ、以下の構成で説明すると不安を鎮め、妥当な行動へ導きやすい。
+          </p>
+
+          <div class="space-y-2">
+            <div class="rounded-md bg-slate-50 border-l-[3px] border-l-medNavy p-2 border border-slate-200/80">
+              <h3 class="font-sans text-[11px] font-bold text-medNavy mb-0.5">
+                A．不安の受容と「相対リスク・絶対リスク」「不確実性」の解説
+              </h3>
+              <p class="text-[10.8px] leading-[1.62]">
+                「『リスクが2倍』と書かれていれば、驚いて一刻も早く全身を調べたくなるお気持ちはよくわかります。ただ、この検査は病気の診断ではなく、『体質の傾向』を統計的に見た参考値にすぎません。たとえば『平均の2倍』というのは『相対リスク（人と比べた倍率）』と呼びますが、元の病気の起こりやすさ（絶対リスク）が数％であれば、2倍になっても大半の方は発症しない計算になります。さらに、現在の科学ではまだ解明されていない遺伝子領域が多く、この結果だけであなたの未来が決まるわけではないので、まずは安心してください」
+              </p>
+            </div>
+
+            <div class="rounded-md bg-slate-50 border-l-[3px] border-l-medNavy p-2 border border-slate-200/80">
+              <h3 class="font-sans text-[11px] font-bold text-medNavy mb-0.5">
+                B．行動変容への転換（フレーミング効果）と「安心バイアス」の是正
+              </h3>
+              <p class="text-[10.8px] leading-[1.62]">
+                「乳がんも糖尿病も、遺伝子の影響は一部にすぎず、日々の食事や運動、年齢などの環境要因のほうがはるかに大きく関わります。今回の結果は『変えられない運命』ではなく、『食事や運動、定期検診を意識する価値が高い体質がわかった』と前向きに捉えるのが最も有効です。また、大腸がんが『低リスク』と出ていますが、この検査の予測力には限界があり、低リスクと出た方でも大腸がんになることは十分あります。国の指針でがんによる死亡を減らす効果が証明されている定期検診（便潜血検査やマンモグラフィ等）は、遺伝子検査の結果にかかわらず受けておくのが最も確実です」
+              </p>
+            </div>
+
+            <div class="rounded-md bg-slate-50 border-l-[3px] border-l-medNavy p-2 border border-slate-200/80">
+              <h3 class="font-sans text-[11px] font-bold text-medNavy mb-0.5">
+                C．二次健診の交通整理と専門医紹介（レッドフラッグ）の伝え方
+              </h3>
+              <p class="text-[10.8px] leading-[1.62]">
+                「症状や血圧・コレステロールの異常がない段階で、頭部MRIや網羅的な腫瘍マーカーを闇雲に受けると、病気ではない小さな影（偶発的な所見）が見つかってかえって不安や負担が増えてしまうデメリットのほうが大きくなります。一方で、40歳以降に推奨される乳がん・大腸がん検診や、年齢に応じた胃がん検診はしばらく受けていらっしゃらないので、この機会に確立された定期検診をしっかり再開しましょう。なお、もしご家族に若くしてがんになった方が複数いらっしゃる場合や、特定の原因遺伝子の異常が指摘されている場合は、市販検査の偽陽性（間違い）の確認も含めて、遺伝の専門外来へご紹介します。専門外来は『すぐ検査や治療を決める場所』ではなく、正しい情報を整理してご自身のペースで相談できる場所です」
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右段：説明 D・GM note・参考サイト -->
+        <div class="space-y-3">
+          <!-- D．ELSIへの目配り -->
+          <div class="body-text font-serif rounded-md bg-slate-50 border-l-[3px] border-l-medNavy p-2 border border-slate-200/80 text-justify">
+            <h3 class="font-sans text-[11px] font-bold text-medNavy mb-0.5">
+              D．社会的・倫理的課題（ethical, legal, and social issues：ELSI）への目配り
+            </h3>
+            <p class="text-[10.8px] leading-[1.62] text-slate-800">
+              「もし今後、医療用の本格的な遺伝子検査を検討する場面が来たときには、ご本人だけでなくご両親やきょうだい、お子さんとも約50％の確率で同じ情報が共有されうる点（血縁者への影響）を事前に話し合うことが大切です<span class="font-sans inline-block bg-medNavy text-white text-[9px] font-bold px-1 py-0 rounded mx-0.5 align-middle leading-tight">G1</span>。また、『遺伝子検査の結果で生命保険に入れなくなるのでは』と心配される方も少なくありませんが、日本ではゲノム医療推進法によって不当な差別の防止が定められており、生命保険業界でも原則として遺伝学的検査の結果そのものを保険審査に利用しない方針が公表されています<span class="font-sans inline-block bg-medNavy text-white text-[9px] font-bold px-1 py-0 rounded mx-0.5 align-middle leading-tight">G2</span>。不安な点があればいつでもご相談ください」
+            </p>
+          </div>
+
+          <!-- GM note ボックス（見本原稿の鉛筆アイコン＋斜体ロゴ＋グレーボックス） -->
+          <section class="relative bg-medNoteBg rounded-lg p-3 border border-slate-300/70">
+            <div class="flex items-center gap-1.5 border-b border-slate-400/60 pb-1 mb-2">
+              <svg class="w-3.5 h-3.5 text-slate-600 -rotate-12 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 3.487a2.25 2.25 0 113.182 3.182L7.5 19.213 3 21l1.787-4.5L16.862 3.487z"/>
+              </svg>
+              <span class="font-serif italic font-bold text-[13.5px] text-medNavyDark tracking-wide">GM note</span>
+            </div>
+
+            <div class="space-y-2 text-[10.2px] leading-[1.55] text-slate-800">
+              <div>
+                <h4 class="font-sans font-bold text-slate-900 mb-0.5 flex items-center gap-1">
+                  <span class="inline-block bg-medNavy text-white text-[9px] font-bold px-1 py-0.5 rounded leading-none">G1</span>
+                  <span>生殖細胞系列の遺伝情報の特性と血縁者への配慮</span>
+                </h4>
+                <p class="text-justify">
+                  日本医学会ガイドライン<sup class="ref">2)</sup>は、生殖細胞系列の遺伝情報の特性として「不変性（生涯変わらない）」「予測性（発症前に予測しうる）」「共有性（血縁者間で一部共有される）」「あいまい性（解釈が変わりうる、浸透率が100％でない）」を挙げている。医療用の遺伝学的検査に踏み込む際は、「知る権利」と同時に「知らないでいる権利」を尊重した事前の意思決定支援が不可欠である。
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-sans font-bold text-slate-900 mb-0.5 flex items-center gap-1">
+                  <span class="inline-block bg-medNavy text-white text-[9px] font-bold px-1 py-0.5 rounded leading-none">G2</span>
+                  <span>ゲノム医療推進法と生命保険・就労における差別懸念</span>
+                </h4>
+                <p class="text-justify">
+                  2023年6月に成立・施行されたゲノム医療推進法では、ゲノム情報による不当な差別の防止が基本理念として明記された。また、一般社団法人生命保険協会は2022年5月に、保険引受・支払実務において遺伝学的検査の結果を収集・利用しない取扱いを公表している（ただし、すでに発症した病歴や診断名、通常の家族歴に関する告知義務とは区別される点に留意する）。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 参考サイト ボックス（見本原稿の参考サイト＋QRコード配置） -->
+          <section class="bg-medBlueSoft rounded-lg p-3 border border-medNavy/20">
+            <div class="flex items-center justify-between gap-2 border-b border-medNavy/25 pb-1.5 mb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 bg-medNavy text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
+                  参考サイト
+                </span>
+                <span class="text-[11px] font-bold text-medNavyDark">ガイドライン・施設検索</span>
+              </div>
+              <!-- QRコード（見本スタイル） -->
+              <div class="shrink-0 bg-white p-1 rounded border border-slate-300 shadow-sm">
+                <svg class="w-8 h-8 text-slate-800" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+                  <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm1 1h2v2H5V5zm13-3h8v8h-8V2zm2 2v4h4V4h-4zm1 1h2v2h-2V5zM2 18h8v8H2v-8zm2 2v4h4v-4H4zm1 1h2v2H5v-2zM12 2h2v2h-2V2zm2 2h2v2h-2V4zm-2 2h2v4h-2V6zm4 2h2v2h-2V8zm-4 4h4v2h-4v-2zm6 0h2v2h-2v-2zm4 0h4v2h-4v-2zM2 12h4v2H2v-2zm6 0h2v4H8v-4zm-4 2h2v2H4v-2zm10 2h2v4h-2v-4zm4 0h4v2h-4v-2zm6 2h2v4h-2v-4zm-8 2h2v4h-2v-4zm4 0h2v2h-2v-2zm-2 4h4v2h-4v-2zm-6-2h2v4h-2v-4z"/>
+                </svg>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5 text-[9.5px] leading-[1.45] text-slate-800">
+              <li>
+                <span class="font-bold text-slate-900">・日本プライマリ・ケア連合学会 予防医療チーム「予防医療とは」</span><br>
+                <a href="https://www.evidencebased-prevmed.jp/preventive_medicine_detail.html" target="_blank" rel="noopener noreferrer" class="text-medNavy hover:underline break-all">https://www.evidencebased-prevmed.jp/preventive_medicine_detail.html</a>
+              </li>
+              <li>
+                <span class="font-bold text-slate-900">・日本医学会：医療における遺伝学的検査・診断に関するガイドライン（2022年3月改定）</span><br>
+                <a href="https://jams.med.or.jp/guideline/genetics-diagnosis_2022.pdf" target="_blank" rel="noopener noreferrer" class="text-medNavy hover:underline break-all">https://jams.med.or.jp/guideline/genetics-diagnosis_2022.pdf</a>
+              </li>
+              <li>
+                <span class="font-bold text-slate-900">・全国遺伝子医療部門連絡会議：維持機関会員施設名簿</span><br>
+                <a href="http://idenshiiryoubumon.org/list/index.html" target="_blank" rel="noopener noreferrer" class="text-medNavy hover:underline break-all">http://idenshiiryoubumon.org/list/index.html</a>
+              </li>
+              <li>
+                <span class="font-bold text-slate-900">・一般社団法人 生命保険協会：遺伝学的検査結果の取扱いについて</span><br>
+                <a href="https://www.seiho.or.jp/info/news/2022/20220520.html" target="_blank" rel="noopener noreferrer" class="text-medNavy hover:underline break-all">https://www.seiho.or.jp/info/news/2022/20220520.html</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- 【表2】「遺伝子検査で高リスク」と相談された際のトリアージと紹介基準 -->
+      <section class="mb-4">
+        <div class="flex items-baseline gap-1.5 mb-1">
+          <span class="text-[11.5px] font-extrabold text-medNavy">表2</span>
+          <span class="text-medNavy/40 font-light">|</span>
+          <h4 class="text-[11.5px] font-bold text-slate-900">「遺伝子検査で高リスク」と相談された際のトリアージと紹介基準</h4>
+        </div>
+        <div class="overflow-x-auto rounded-md border border-medNavy/30">
+          <table class="w-full text-left border-collapse text-[10.2px] leading-[1.45]">
+            <thead>
+              <tr class="bg-medNavy text-white">
+                <th class="py-1.5 px-2.5 font-bold w-[22%] border-r border-white/20">区分</th>
+                <th class="py-1.5 px-2.5 font-bold w-[39%] border-r border-white/20">該当する臨床像</th>
+                <th class="py-1.5 px-2.5 font-bold w-[39%]">総合診療医としての基本対応</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-medNavy/15">
+              <tr class="bg-white">
+                <th class="py-1.5 px-2.5 font-bold text-medNavy bg-medBlueLight/70 border-r border-medNavy/15 align-top">
+                  かかりつけ医・総合診療医で完結できるケース
+                </th>
+                <td class="py-1.5 px-2.5 border-r border-medNavy/15 align-top">
+                  多因子疾患のSNPリスク評価のみであり、警戒症状・一般健診異常・濃厚な家族歴のいずれも認めない
+                </td>
+                <td class="py-1.5 px-2.5 align-top">
+                  絶対リスク・環境要因・不確実性を説明し、過度な不安と安心バイアスを解消する。無症状での頭部MRI、全身PET-CT、網羅的腫瘍マーカーは控え、対策型がん検診と生活習慣指導へ誘導する
+                </td>
+              </tr>
+              <tr class="bg-medBlueSoft/50">
+                <th class="py-1.5 px-2.5 font-bold text-medNavy bg-medBlueLight/70 border-r border-medNavy/15 align-top">
+                  臨床遺伝専門医・遺伝子診療部門への紹介を検討すべきレッドフラッグ
+                </th>
+                <td class="py-1.5 px-2.5 border-r border-medNavy/15 align-top">
+                  (1) 結果にかかわらず第1度・第2度近親者に若年発症がん、多発・両側性がん、同一家系内集積、早発性冠動脈疾患・若年突然死等の濃厚な家族歴がある<sup class="ref">1)</sup><br>
+                  (2) 単一遺伝子疾患の「病的／おそらく病的バリアント」が指摘されている（DTCの偽陽性確認を含む<sup class="ref">4, 5)</sup>）<br>
+                  (3) ELSIや血縁者への影響を含め専門的カウンセリングを強く希望している
+                </td>
+                <td class="py-1.5 px-2.5 align-top">
+                  DTC結果のみで医療介入せず、偽陽性の可能性と「相談の場である」旨を伝えたうえで、臨床遺伝専門医・認定遺伝カウンセラーが在籍する遺伝子診療部門へ紹介する
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <th class="py-1.5 px-2.5 font-bold text-medNavy bg-medBlueLight/70 border-r border-medNavy/15 align-top">
+                  各臓器専門医での精査を優先すべきケース
+                </th>
+                <td class="py-1.5 px-2.5 border-r border-medNavy/15 align-top">
+                  遺伝子検査の結果とは独立して、体重減少・血便・乳房腫瘤等の警戒症状や、一般健診での明確な異常所見（高度高LDLコレステロール血症、便潜血陽性、貧血等）を認める
+                </td>
+                <td class="py-1.5 px-2.5 align-top">
+                  通常の診療手順どおり、速やかに該当診療科での精査・標準治療を進める
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ［文献］セクション（コンパクト2段組み） -->
+      <section class="border-t-2 border-medNavy pt-2">
+        <h3 class="text-[10.5px] font-extrabold text-medNavy tracking-widest mb-1.5 flex items-center gap-1.5">
+          <span class="inline-block w-1.5 h-1.5 bg-medNavy rounded-sm"></span>
+          文献
+        </h3>
+        <ol class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1 text-[9.3px] leading-[1.45] text-slate-700 font-sans">
+          <li class="pl-4 -indent-4">
+            <span class="font-bold text-medNavy mr-1">1)</span>US Preventive Services Task Force：Risk Assessment, Genetic Counseling, and Genetic Testing for BRCA-Related Cancer：US Preventive Services Task Force Recommendation Statement. JAMA 322：652-665, 2019
+          </li>
+          <li class="pl-4 -indent-4">
+            <span class="font-bold text-medNavy mr-1">2)</span>日本医学会：医療における遺伝学的検査・診断に関するガイドライン（2022年3月改定）．日本医学会，2022
+          </li>
+          <li class="pl-4 -indent-4">
+            <span class="font-bold text-medNavy mr-1">3)</span>Hollands GJ, et al：The impact of communicating genetic risks of disease on risk-reducing health behaviour：systematic review with meta-analysis. BMJ 352：i1102, 2016
+          </li>
+          <li class="pl-4 -indent-4">
+            <span class="font-bold text-medNavy mr-1">4)</span>Tandy-Connor S, et al：False-positive results released by direct-to-consumer genetic tests highlight the importance of clinical confirmation testing for appropriate patient care. Genet Med 20：1515-1521, 2018
+          </li>
+          <li class="pl-4 -indent-4">
+            <span class="font-bold text-medNavy mr-1">5)</span>Weedon MN, et al：Assessing the analytical validity of SNP-chips for detecting very rare pathogenic variants：implications for direct-to-consumer genetic testing. BMJ 372：n214, 2021
+          </li>
+          <li class="pl-4 -indent-4">
+            <span class="font-bold text-medNavy mr-1">6)</span>Khera AV, et al：Genetic Risk, Adherence to a Healthy Lifestyle, and Coronary Disease. N Engl J Med 375：2349-2358, 2016
+          </li>
+          <li class="pl-4 -indent-4">
+            <span class="font-bold text-medNavy mr-1">7)</span>Lourida I, et al：Association of Lifestyle and Genetic Risk With Incidence of Dementia. JAMA 322：430-437, 2019
+          </li>
+        </ol>
+      </section>
+
+      <!-- フッター -->
+      <footer class="mt-4 pt-1.5 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500">
+        <span>各論：遺伝学的検査</span>
+        <div class="flex items-center gap-2.5">
+          <span>ジェネラリストBOOKS｜どうする！？健診異常</span>
+          <span class="font-bold text-slate-800 text-[11px]">2</span>
+        </div>
+      </footer>
+    </article>
+
+  </main>
+
+  <!-- インタラクション用スクリプト（印刷・書体切替） -->
+  <script>
+    (function () {
+      try {
+        const printBtn = document.getElementById('printBtn');
+        const toggleFontBtn = document.getElementById('toggleFontBtn');
+        const bodyBlocks = document.querySelectorAll('.body-text');
+        let isSerif = true;
+
+        // 印刷・PDF保存ダイアログを起動
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+
+        // 本文書体（明朝体／ゴシック体）の切替
+        if (toggleFontBtn) {
+          toggleFontBtn.addEventListener('click', function () {
+            isSerif = !isSerif;
+            bodyBlocks.forEach(function (el) {
+              if (isSerif) {
+                el.classList.add('font-serif');
+                el.classList.remove('font-sans');
+              } else {
+                el.classList.add('font-sans');
+                el.classList.remove('font-serif');
+              }
+            });
+            toggleFontBtn.textContent = isSerif
+              ? '本文書体：明朝（クリックでゴシックへ）'
+              : '本文書体：ゴシック（クリックで明朝へ）';
+          });
+        }
+      } catch (err) {
+        console.error('UI initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
